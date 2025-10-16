@@ -1,11 +1,11 @@
+import { hexToRgb, rgbToHex, calculateFeedback, isAestheticallyPleasing, rgbToHsl } from './feedback.js';
+import { loadGameState, saveGameState, loadStats, saveStats, loadSettings, saveSettings, isLocalStorageAvailable } from './storage.js';
+import { renderGuessHistory, showModal, hideModal, displayError, updateColorInputs, updateDifficultyHint, displayStorageWarning, elements } from './ui.js';
+
 const Game = (() => {
     let state = {};
     let puzzles = {};
 const MAX_ATTEMPTS = 6;
-
-import { hexToRgb, rgbToHex, calculateFeedback, isAestheticallyPleasing, rgbToHsl } from './feedback.js';
-import { loadGameState, saveGameState, loadStats, saveStats, loadSettings, saveSettings, isLocalStorageAvailable } from './storage.js';
-import { renderGuessHistory, showModal, hideModal, displayError, updateColorInputs, updateDifficultyHint, displayStorageWarning, elements } from './ui.js';
 
     async function init() {
         await fetchPuzzles();

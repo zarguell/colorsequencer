@@ -19,10 +19,11 @@ const elements = {
     modalBody: document.getElementById('modal-body'),
     shareButton: document.getElementById('share-button'),
     closeButton: document.querySelector('.close-button'),
+    instructionsButton: document.getElementById('instructions-button'),
 };
 
 import { hexToRgb, rgbToHex, calculateFeedback } from './feedback.js';
-import { MAX_ATTEMPTS } from './game.js';
+import { MAX_ATTEMPTS, Game } from './game.js';
 import { loadStats } from './storage.js';
 
 function updateColorInputs(hex) {
@@ -210,5 +211,59 @@ function setupEventListeners() {
             console.error('Failed to copy: ', err);
             alert('Failed to copy share text.');
         }
+    });
+
+    elements.instructionsButton.addEventListener('click', () => {
+        showModal(
+            "How to Play",
+            `
+            <p>Your goal is to guess the secret hex color code in 6 attempts.</p>
+            <h3>How to Play</h3>
+            <ol>
+                <li><strong>Enter a Guess</strong>: You can enter a color guess in three ways:
+                    <ul>
+                        <li>Type a 6-digit hex code (e.g., #FF5733) into the text input.</li>
+                        <li>Use the RGB sliders to visually mix a color.</li>
+                        <li>Click the color swatch to use your browser's native color picker.</li>
+                    </ul>
+                </li>
+                <li><strong>Submit</strong>: Press the "Guess" button or hit Enter to submit your color.</li>
+                <li><strong>Analyze Feedback</strong>: After each guess, you'll see feedback for the Red (R), Green (G), and Blue (B) components of the color.
+                    <ul>
+                        <li><strong>Color Zones</strong>: Each bar's color tells you how close you are.
+                            <ul>
+                                <li><strong>Green</strong>: Very close (0-15 units away)</li>
+                                <li><strong>Yellow</strong>: Close (16-50 units away)</li>
+                                <li><strong>Orange</strong>: Far (51-100 units away)</li>
+                                <li><strong>Red</strong>: Very far (100+ units away)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Arrows</strong>: An arrow shows if your guess for that component was too high (↓) or too low (↑).</li>
+                        <li><strong>Difference</strong>: The number shows the exact numerical difference between your guess and the target for that component.</li>
+                    </ul>
+                </li>
+                <li><strong>Win or Lose</strong>:
+                    <ul>
+                        <li>You win if you guess the exact color within 6 tries.</li>
+                        <li>You lose if you run out of attempts. The correct color will be revealed.</li>
+                    </ul>
+                </li>
+            </ol>
+            <p>A new puzzle is available every day!</p>
+            <h3>Difficulty Modes</h3>
+            <ul>
+                <li><strong>Easy</strong>: The target color's R, G, and B values are all multiples of 16.</li>
+                <li><strong>Normal</strong>: The default mode. Any valid hex color can be the target.</li>
+                <li><strong>Hard</strong>: Once you get a component into the green zone, all your future guesses <em>must</em> keep that component in the green zone.</li>
+                <li><strong>Expert</strong>: No directional arrows (↑ ↓) are shown.</li>
+            </ul>
+            <h3>Pro Tips</h3>
+            <ul>
+                <li>A good starting guess is middle gray (#808080) to see which direction each component leans.</li>
+                <li>Try to isolate one component at a time.</li>
+                <li>Pay attention to the numerical difference to fine-tune your next guess.</li>
+            </ul>
+            `
+        );
     });
 }

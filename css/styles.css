@@ -29,10 +29,12 @@ header {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+    padding: 0 10px; /* Add horizontal padding to header */
 }
 
 h1 {
     color: var(--primary-color);
+    margin: 0; /* Remove default margin */
 }
 
 .difficulty-selector select {
@@ -41,58 +43,11 @@ h1 {
     border: 1px solid var(--primary-color);
     border-radius: 4px;
     padding: 5px;
+    cursor: pointer;
 }
 
-main {
-    width: 100%;
-    max-width: 800px;
-}
-
-.game-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-}
-
-.input-area, .guess-history-area {
-    background-color: var(--surface-color);
-    padding: 20px;
-    border-radius: 8px;
-}
-
-h2 {
-    margin-top: 0;
-    color: var(--secondary-color);
-}
-
-.input-group {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-#hex-input {
-    flex-grow: 1;
-    padding: 10px;
-    background-color: var(--background-color);
-    border: 1px solid var(--text-color);
-    color: var(--text-color);
-    border-radius: 4px;
-}
-
-#hex-input.invalid {
-    border-color: var(--error-color);
-}
-
-#color-picker {
-    width: 40px;
-    height: 40px;
-    border: none;
-    padding: 0;
-    background: none;
-}
-
-#submit-guess {
+#submit-guess,
+#instructions-button {
     padding: 10px 20px;
     background-color: var(--primary-color);
     color: var(--background-color);
@@ -100,34 +55,12 @@ h2 {
     border-radius: 4px;
     cursor: pointer;
     font-weight: bold;
+    transition: background-color 0.2s ease; /* Add transition for hover effect */
 }
 
-.sliders {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.slider-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.slider-group label {
-    font-weight: bold;
-    width: 20px;
-}
-
-.slider-group input[type="range"] {
-    flex-grow: 1;
-}
-
-.preset-palette {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
-    gap: 10px;
+#submit-guess:hover,
+#instructions-button:hover {
+    background-color: var(--secondary-color); /* Change color on hover */
 }
 
 .preset {
@@ -136,75 +69,11 @@ h2 {
     border: 1px solid var(--text-color);
     border-radius: 4px;
     cursor: pointer;
+    transition: transform 0.2s ease; /* Add transition for hover effect */
 }
 
-.preset[data-color="#808080"] { background-color: #808080; }
-.preset[data-color="#FF0000"] { background-color: #FF0000; }
-.preset[data-color="#00FF00"] { background-color: #00FF00; }
-.preset[data-color="#0000FF"] { background-color: #0000FF; }
-.preset[data-color="#FFFF00"] { background-color: #FFFF00; }
-.preset[data-color="#FF00FF"] { background-color: #FF00FF; }
-.preset[data-color="#00FFFF"] { background-color: #00FFFF; }
-
-.error {
-    color: var(--error-color);
-    min-height: 20px;
-    margin-top: 10px;
-}
-
-#guess-history {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.guess-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.guess-row .swatch {
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--text-color);
-    border-radius: 4px;
-}
-
-.guess-row .hex-code {
-    font-family: monospace;
-    font-size: 1.1em;
-}
-
-.guess-row .feedback-bars {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.feedback-bar {
-    height: 10px;
-    border-radius: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 5px;
-    color: var(--background-color);
-    font-size: 0.8em;
-    font-weight: bold;
-}
-
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0,0,0,0.6);
+.preset:hover {
+    transform: scale(1.1); /* Scale up on hover */
 }
 
 .modal-content {
@@ -216,6 +85,26 @@ h2 {
     max-width: 500px;
     border-radius: 8px;
     text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add subtle shadow */
+}
+
+.modal-content h2 {
+    color: var(--primary-color);
+}
+
+.modal-content p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.modal-content ul {
+    text-align: left;
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+.modal-content li {
+    margin-bottom: 5px;
 }
 
 .close-button {
@@ -223,5 +112,13 @@ h2 {
     float: right;
     font-size: 28px;
     font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--error-color);
+    text-decoration: none;
     cursor: pointer;
 }

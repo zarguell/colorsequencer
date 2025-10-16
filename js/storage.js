@@ -3,7 +3,6 @@ const STORAGE_KEYS = {
     STATS: 'colorSequencerStats',
     SETTINGS: 'colorSequencerSettings',
     };
-}
 
 function isLocalStorageAvailable() {
     try {
