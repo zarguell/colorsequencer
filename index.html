@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorSequencer</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>ColorSequencer</h1>
+        <div class="difficulty-selector">
+            <select id="difficulty" aria-label="Select Difficulty">
+                <option value="easy">Easy</option>
+                <option value="normal" selected>Normal</option>
+                <option value="hard">Hard</option>
+                <option value="expert">Expert</option>
+            </select>
+        </div>
+    </header>
+    <main>
+        <div class="game-container">
+            <div class="input-area">
+                <h2>Enter Your Guess</h2>
+                <div class="input-group">
+                    <input type="text" id="hex-input" placeholder="#RRGGBB" maxlength="7" aria-label="Hex color input">
+                    <input type="color" id="color-picker" aria-label="Color picker">
+                    <button id="submit-guess" aria-label="Submit Guess">Guess</button>
+                </div>
+                <div class="sliders">
+                    <div class="slider-group">
+                        <label for="red-slider">R</label>
+                        <input type="range" id="red-slider" min="0" max="255" value="128" aria-label="Red component slider">
+                        <span id="red-value">128</span>
+                    </div>
+                    <div class="slider-group">
+                        <label for="green-slider">G</label>
+                        <input type="range" id="green-slider" min="0" max="255" value="128" aria-label="Green component slider">
+                        <span id="green-value">128</span>
+                    </div>
+                    <div class="slider-group">
+                        <label for="blue-slider">B</label>
+                        <input type="range" id="blue-slider" min="0" max="255" value="128" aria-label="Blue component slider">
+                        <span id="blue-value">128</span>
+                    </div>
+                </div>
+                <div class="preset-palette">
+                    <button class="preset" data-color="#808080"></button>
+                    <button class="preset" data-color="#FF0000"></button>
+                    <button class="preset" data-color="#00FF00"></button>
+                    <button class="preset" data-color="#0000FF"></button>
+                    <button class="preset" data-color="#FFFF00"></button>
+                    <button class="preset" data-color="#FF00FF"></button>
+                    <button class="preset" data-color="#00FFFF"></button>
+                </div>
+                <div id="error-message" class="error"></div>
+                <div id="difficulty-hint" class="error"></div>
+                <div id="storage-warning" class="error"></div>
+            </div>
+            <div class="guess-history-area">
+                <h2>Guess History</h2>
+                <div id="guess-history"></div>
+            </div>
+        </div>
+    </main>
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modal-title"></h2>
+            <div id="modal-body"></div>
+            <button id="share-button">Share</button>
+        </div>
+    </div>
+    <script src="js/storage.js"></script>
+    <script src="js/feedback.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
